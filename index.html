@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean++ — a new language, backwards compatible with Lean 4</title>
+<meta name="description" content="lean++ is a new language, backwards compatible with Lean 4, for people shipping real systems and apps. All of it is written by AI.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --panel: #ffffff;
+    --ink: #1b1a17;
+    --muted: #625e55;
+    --line: #e4e0d6;
+    --accent: #a85d00;
+    --code-bg: #f3f0e8;
+    --ok: #1f6f43;
+    --new: #8a4b00;
+    --proto: #4a4f8f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12110f;
+      --panel: #1a1917;
+      --ink: #f1eee6;
+      --muted: #a8a294;
+      --line: #2e2b26;
+      --accent: #ffb02e;
+      --code-bg: #201e1b;
+      --ok: #6fd39b;
+      --new: #ffb02e;
+      --proto: #aab0ff;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+  code, pre, .mark { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  .mark { font-size: 56px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
+  .mark span { color: var(--accent); }
+  .lede { font-size: 26px; line-height: 1.3; font-weight: 600; margin-top: 20px; }
+  .sub { font-size: 19px; color: var(--muted); margin-top: 10px; }
+
+  .notice {
+    margin-top: 32px; padding: 14px 16px;
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    background: var(--panel); border-radius: 6px;
+    font-size: 15px; color: var(--muted);
+  }
+  .notice strong { color: var(--ink); font-weight: 600; }
+
+  h2 {
+    font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+    margin-top: 64px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  h2 + p, h2 + ol, h2 + ul, h2 + .cards, h2 + pre { margin-top: 20px; }
+  p + p { margin-top: 14px; }
+  .big { font-size: 21px; line-height: 1.45; font-weight: 600; }
+
+  .cards { display: grid; gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .card h3 { font-size: 18px; font-weight: 650; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .card h3 a { color: inherit; }
+  .card p { margin-top: 6px; color: var(--ink); }
+  .state { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .state b { font-weight: 600; }
+  .tag {
+    font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .6px; text-transform: uppercase;
+    padding: 4px 7px; border-radius: 4px; border: 1px solid currentColor;
+  }
+  .tag.ok { color: var(--ok); }
+  .tag.proto { color: var(--proto); }
+  .tag.new { color: var(--new); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; font-size: 14.5px; line-height: 1.55;
+  }
+  pre .c { color: var(--muted); }
+  p code, li code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+
+  ol.rules { list-style: none; counter-reset: r; display: grid; gap: 12px; }
+  ol.rules li { counter-increment: r; padding-left: 44px; position: relative; }
+  ol.rules li::before {
+    content: counter(r); position: absolute; left: 0; top: 1px;
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel);
+    font: 600 13px/26px ui-monospace, Menlo, monospace; text-align: center; color: var(--accent);
+  }
+  ol.rules b { font-weight: 650; }
+
+  ul.links { list-style: none; display: grid; gap: 8px; }
+  ul.links li { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  ul.links span { color: var(--muted); }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 520px) {
+    main { padding: 48px 18px 72px; }
+    .mark { font-size: 44px; }
+    .lede { font-size: 22px; }
+    .sub { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="mark">lean<span>++</span></div>
+    <p class="lede">A new language, backwards compatible with Lean&nbsp;4.</p>
+    <p class="sub">For people shipping real systems and apps. All of it is written by AI.</p>
+
+    <p class="notice">
+      <strong>An independent project.</strong>
+      lean++ is built on <a href="https://lean-lang.org">Lean&nbsp;4</a>, by the Lean FRO, and aims to keep
+      <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, by the Lean community, building
+      unchanged. It is not affiliated with or endorsed by either. Their focus is mathematics and the language
+      itself. Ours is what you can ship on top of it.
+    </p>
+  </header>
+
+  <h2>Written by AI</h2>
+  <p class="big">
+    All of this project is AI-written: the compiler changes, the backend, the proofs, the apps and this page.
+  </p>
+  <p>
+    Humans write the invariants, the journeys and the prompts. The machines write the code, and the proofs and
+    tests are there for whoever did not write it, which is now everyone.
+  </p>
+  <p>
+    Why we work this way, and what keeps it honest, is the subject of the book:
+    <a href="https://posix4e.github.io/growing-verified-systems/">Growing Verified Systems, Guided by Proofs</a>.
+    The short version is the essay
+    <a href="https://apnewman.com/p/proofs-alone-arent-enough/">Proofs alone aren't enough</a>.
+  </p>
+
+  <h2>What is in it</h2>
+  <div class="cards">
+
+    <section class="card">
+      <h3><a href="https://github.com/posix4e/lean-unique">Unique ownership</a> <span class="tag proto">prototype</span></h3>
+      <p>
+        <code>@* T</code> says a value has exactly one owner, and the compiler checks it. An update in place
+        cannot quietly become a copy. Code with no marks compiles exactly as it did.
+      </p>
+      <p class="state"><b>State:</b> a working checker on a fork of the compiler. One known hole, found by our own fuzzer and not yet closed.</p>
+    </section>
+
+    <section class="card">
+      <h3>Secret types <span class="tag proto">prototype</span></h3>
+      <p>
+        <code>@[secret]</code> values must be uniquely owned, cannot steer a branch or index memory, and are
+        wiped after use. <a href="https://github.com/posix4e/lean-bincheck">lean-bincheck</a> then looks for
+        the same leaks in the compiled binary, on x86 and ARM.
+      </p>
+      <p class="state"><b>State:</b> built on unique ownership. Catches the common timing leaks, not every side channel.</p>
+    </section>
+
+    <section class="card">
+      <h3>Low-level programming <span class="tag ok">in use</span></h3>
+      <p>
+        Stack allocation, memory outside Lean's heap behind an owned handle, atomics, and nothing underneath:
+        no libc and no C runtime.
+      </p>
+      <p class="state"><b>State:</b> what our unikernels and phone hypervisor are written with.</p>
+    </section>
+
+    <section class="card">
+      <h3><a href="https://github.com/posix4e/lean-silicon">lean-silicon</a> <span class="tag new">days old</span></h3>
+      <p>
+        A native backend for x86-64 and ARM64, written in Lean, with no Clang or LLVM in code generation. It
+        emits machine code through the formal processor models published by Anthropic and Google DeepMind, so
+        small functions can be proved correct down to the bytes. Four are so far.
+      </p>
+      <p class="state"><b>State:</b> compiles a TDX unikernel, a phone hypervisor and an iOS app, and each starts up. One suspected bug in stack allocation, not yet investigated. Not a verified compiler.</p>
+    </section>
+
+    <section class="card">
+      <h3><a href="https://leannative.com/">LeanNative</a> <span class="tag ok">shipping</span></h3>
+      <p>
+        An app framework for iPhone, iPad and Mac, written in Lean. No Swift. It runs on stock Lean&nbsp;4 today.
+      </p>
+      <p class="state"><b>State:</b> two apps are built on it: <a href="https://winnowwallet.com">Winnow</a>, a Bitcoin wallet on the App Store, and <a href="https://github.com/posix4e/mailvault">MailVault</a>, an encrypted mail vault.</p>
+    </section>
+
+  </div>
+
+  <h2>What it looks like</h2>
+  <pre><span class="c">-- One owner in, one owner out: the push happens in place.</span>
+def Buf.put (b : @* ByteArray) (x : UInt8) : @* ByteArray := b.push x
+
+<span class="c">-- A secret has a fixed layout and exactly one owner.</span>
+@[secret]
+structure Fe where
+  a0 : UInt64
+  a1 : UInt64
+  a2 : UInt64
+  a3 : UInt64
+
+@[noinline, secret]
+def mkFe (a0 a1 a2 a3 : UInt64) : @* Fe :=
+  ⟨a0, a1, a2, a3⟩</pre>
+
+  <h2>The compatibility promise</h2>
+  <p>
+    Unmodified Lean&nbsp;4 code compiles unchanged, and we follow upstream Lean releases. The test we hold
+    ourselves to is that Mathlib builds unmodified.
+  </p>
+  <p>
+    That test has not been shown here yet. When it has, this page will carry the command and its output.
+  </p>
+
+  <h2>House rules</h2>
+  <ol class="rules">
+    <li><b>AI-written code and posts are welcome.</b> Nobody has to apologise for them.</li>
+    <li><b>A claim comes with the command that shows it, and its output.</b> “It works” without that is a guess, whoever wrote it.</li>
+    <li><b>Say what is a day old and what is shipping.</b> This page tries to.</li>
+  </ol>
+
+  <h2>Code</h2>
+  <ul class="links">
+    <li><a href="https://github.com/posix4e/lean-unique">lean-unique</a> <span>the design note for unique ownership</span></li>
+    <li><a href="https://github.com/posix4e/lean-silicon">lean-silicon</a> <span>the native backend</span></li>
+    <li><a href="https://github.com/posix4e/lean-bincheck">lean-bincheck</a> <span>the binary checker</span></li>
+    <li><a href="https://github.com/LeanNative/leannative">LeanNative</a> <span>the app framework</span></li>
+    <li><a href="https://apnewman.com">apnewman.com</a> <span>everything built with it</span></li>
+  </ul>
+
+  <footer>
+    lean++ is a project of Alex Newman. It is independent of the Lean FRO and the Lean community.
+  </footer>
+
+</main>
+</body>
+</html>
