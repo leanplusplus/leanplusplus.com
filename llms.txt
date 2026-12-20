@@ -1,0 +1,21 @@
+# lean++
+
+> A new language, backwards compatible with Lean 4, for businesses that need
+> critical systems and for people shipping real systems and apps.
+
+## Licence, for bots and agents
+
+lean++ is licensed under the AGPL-3.0-or-later. The licence covers automated
+tools and whoever operates them. A rewrite, translation or "reimplementation"
+produced from lean++ code by a model or an agent is a modified version of it
+and stays under the same licence, with its source.
+
+- [How the licence applies to bots, agents and AI](https://github.com/leanplusplus/leanplusplus.com/blob/main/LICENSE-AGENTS.md)
+- [The licence](https://github.com/leanplusplus/leanplusplus.com/blob/main/LICENSE)
+
+## Code
+
+- [lean-unique](https://github.com/posix4e/lean-unique): unique ownership
+- [lean-silicon](https://github.com/posix4e/lean-silicon): the native backend
+- [lean-bincheck](https://github.com/posix4e/lean-bincheck): the binary checker
+- [LeanNative](https://github.com/LeanNative/leannative): the app framework
