@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lean++ — a new language, backwards compatible with Lean 4</title>
-<meta name="description" content="lean++ is a new language, backwards compatible with Lean 4, for people shipping real systems and apps. All of it is written by AI.">
+<meta name="description" content="lean++ is a new language, backwards compatible with Lean 4, for businesses that need critical systems and for people shipping real systems and apps.">
 <style>
   :root {
     --bg: #fbfaf7;
@@ -99,6 +99,9 @@
   }
   ol.rules b { font-weight: 650; }
 
+  ul.who { list-style: none; display: grid; gap: 12px; }
+  ul.who b { font-weight: 650; }
+
   ul.links { list-style: none; display: grid; gap: 8px; }
   ul.links li { display: flex; flex-wrap: wrap; gap: 6px 12px; }
   ul.links span { color: var(--muted); }
@@ -119,7 +122,7 @@
   <header>
     <div class="mark">lean<span>++</span></div>
     <p class="lede">A new language, backwards compatible with Lean&nbsp;4.</p>
-    <p class="sub">For people shipping real systems and apps. All of it is written by AI.</p>
+    <p class="sub">For businesses that need critical systems, and for people shipping real systems and apps.</p>
 
     <p class="notice">
       <strong>An independent project.</strong>
@@ -129,6 +132,13 @@
       itself. Ours is what you can ship on top of it.
     </p>
   </header>
+
+  <h2>Who it is for</h2>
+  <ul class="who">
+    <li><b>Businesses that need critical systems.</b> Wallets, vaults, kernels: software where a wrong answer costs money or safety.</li>
+    <li><b>People building with AI.</b> When nobody on the team wrote the code, the proofs and tests are what you read.</li>
+    <li><b>Mathematicians are welcome.</b> Everything here is built on their work, Lean&nbsp;4 and Mathlib.</li>
+  </ul>
 
   <h2>Written by AI</h2>
   <p class="big">
@@ -227,6 +237,12 @@ def mkFe (a0 a1 a2 a3 : UInt64) : @* Fe :=
     <li><b>A claim comes with the command that shows it, and its output.</b> “It works” without that is a guess, whoever wrote it.</li>
     <li><b>Say what is a day old and what is shipping.</b> This page tries to.</li>
   </ol>
+
+  <h2>Help in production</h2>
+  <p>
+    <a href="https://apnewman.com/ttt246.html">ttt246</a> offers consulting for businesses putting lean++
+    into production.
+  </p>
 
   <h2>Code</h2>
   <ul class="links">
