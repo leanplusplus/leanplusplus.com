@@ -159,7 +159,7 @@
   <div class="cards">
 
     <section class="card">
-      <h3><a href="https://github.com/posix4e/lean-unique">Unique ownership</a> <span class="tag proto">prototype</span></h3>
+      <h3><a href="https://github.com/leanplusplus/lean-unique">Unique ownership</a> <span class="tag proto">prototype</span></h3>
       <p>
         <code>@* T</code> says a value has exactly one owner, and the compiler checks it. An update in place
         cannot quietly become a copy. Code with no marks compiles exactly as it did.
@@ -171,7 +171,7 @@
       <h3>Secret types <span class="tag proto">prototype</span></h3>
       <p>
         <code>@[secret]</code> values must be uniquely owned, cannot steer a branch or index memory, and are
-        wiped after use. <a href="https://github.com/posix4e/lean-bincheck">lean-bincheck</a> then looks for
+        wiped after use. <a href="https://github.com/leanplusplus/lean-bincheck">lean-bincheck</a> then looks for
         the same leaks in the compiled binary, on x86 and ARM.
       </p>
       <p class="state"><b>State:</b> built on unique ownership. Catches the common timing leaks, not every side channel.</p>
@@ -187,7 +187,7 @@
     </section>
 
     <section class="card">
-      <h3><a href="https://github.com/posix4e/lean-silicon">lean-silicon</a> <span class="tag new">days old</span></h3>
+      <h3><a href="https://github.com/leanplusplus/lean-silicon">lean-silicon</a> <span class="tag new">days old</span></h3>
       <p>
         A native backend for x86-64 and ARM64, written in Lean, with no Clang or LLVM in code generation. It
         emits machine code through the formal processor models published by Anthropic and Google DeepMind, so
@@ -265,9 +265,13 @@ def mkFe (a0 a1 a2 a3 : UInt64) : @* Fe :=
 
   <h2>Code</h2>
   <ul class="links">
-    <li><a href="https://github.com/posix4e/lean-unique">lean-unique</a> <span>the design note for unique ownership</span></li>
-    <li><a href="https://github.com/posix4e/lean-silicon">lean-silicon</a> <span>the native backend</span></li>
-    <li><a href="https://github.com/posix4e/lean-bincheck">lean-bincheck</a> <span>the binary checker</span></li>
+    <li><a href="https://github.com/leanplusplus/lean4">lean4</a> <span>the Lean++ compiler snapshot (uniqueness, secrecy, ownership verifier, <code>Lean.effectThen</code>)</span></li>
+    <li><a href="https://github.com/leanplusplus/lean-unique">lean-unique</a> <span>the design note for unique ownership</span></li>
+    <li><a href="https://github.com/leanplusplus/lean-silicon">lean-silicon</a> <span>the native backend</span></li>
+    <li><a href="https://github.com/leanplusplus/lean-bincheck">lean-bincheck</a> <span>the binary checker</span></li>
+    <li><a href="https://github.com/leanplusplus/leancov">leancov</a> <span>source-level branch coverage, Cognitive CRAP, and AST mutation testing</span></li>
+    <li><a href="https://github.com/leanplusplus/clocrap">clocrap</a> <span>multi-language LOC counter and CRAP scorer</span></li>
+    <li><a href="https://github.com/leanplusplus/lean-atlas">lean-atlas</a> <span>proof explorer merged with clocrap and leancov</span></li>
     <li><a href="https://github.com/LeanNative/leannative">LeanNative</a> <span>the app framework</span></li>
     <li><a href="https://apnewman.com">apnewman.com</a> <span>everything built with it</span></li>
   </ul>
