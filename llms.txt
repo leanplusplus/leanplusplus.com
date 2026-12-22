@@ -15,11 +15,9 @@ and stays under the same licence, with its source.
 
 ## Code
 
-- [lean4](https://github.com/leanplusplus/lean4): the Lean++ compiler snapshot
-- [lean-unique](https://github.com/leanplusplus/lean-unique): unique ownership
+- [lean4](https://github.com/leanplusplus/lean4): the Lean++ compiler (`@*`, `@[secret]`, ownership verifier, `Lean.effectThen`, in-tree `lean-bincheck`)
 - [lean-silicon](https://github.com/leanplusplus/lean-silicon): the native backend
-- [lean-bincheck](https://github.com/leanplusplus/lean-bincheck): the binary checker
-- [leancov](https://github.com/leanplusplus/leancov): source-level branch coverage, Cognitive CRAP, and AST mutation testing
-- [clocrap](https://github.com/leanplusplus/clocrap): multi-language LOC counter and CRAP scorer
-- [lean-atlas](https://github.com/leanplusplus/lean-atlas): proof explorer merged with clocrap and leancov
+- [lean-sourcecheck](https://github.com/leanplusplus/lean-sourcecheck): local source exploration, coverage, and CRAP CLI + LeanNative Mac Catalyst GUI
+- [silo-phone](https://github.com/leanplusplus/silo-phone): phone hypervisor in Lean
+- [uniml](https://github.com/leanplusplus/uniml): Intel TDX unikernel driving a language model in Lean
 - [LeanNative](https://github.com/LeanNative/leannative): the app framework

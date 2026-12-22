@@ -159,20 +159,20 @@
   <div class="cards">
 
     <section class="card">
-      <h3><a href="https://github.com/leanplusplus/lean-unique">Unique ownership</a> <span class="tag proto">prototype</span></h3>
+      <h3><a href="https://github.com/leanplusplus/lean4">Unique ownership</a> <span class="tag proto">prototype</span></h3>
       <p>
         <code>@* T</code> says a value has exactly one owner, and the compiler checks it. An update in place
         cannot quietly become a copy. Code with no marks compiles exactly as it did.
       </p>
-      <p class="state"><b>State:</b> a working checker on a fork of the compiler. One known hole, found by our own fuzzer and not yet closed.</p>
+      <p class="state"><b>State:</b> a working checker in <a href="https://github.com/leanplusplus/lean4">leanplusplus/lean4</a> (the design note is archived in <a href="https://github.com/leanplusplus/lean-unique">lean-unique</a>). One known hole, found by our own fuzzer and not yet closed.</p>
     </section>
 
     <section class="card">
       <h3>Secret types <span class="tag proto">prototype</span></h3>
       <p>
         <code>@[secret]</code> values must be uniquely owned, cannot steer a branch or index memory, and are
-        wiped after use. <a href="https://github.com/leanplusplus/lean-bincheck">lean-bincheck</a> then looks for
-        the same leaks in the compiled binary, on x86 and ARM.
+        wiped after use. In-tree <code>lean-bincheck</code> (shipped with <a href="https://github.com/leanplusplus/lean4">leanplusplus/lean4</a>)
+        then looks for the same leaks in the compiled binary, on x86 and ARM.
       </p>
       <p class="state"><b>State:</b> built on unique ownership. Catches the common timing leaks, not every side channel.</p>
     </section>
@@ -265,13 +265,11 @@ def mkFe (a0 a1 a2 a3 : UInt64) : @* Fe :=
 
   <h2>Code</h2>
   <ul class="links">
-    <li><a href="https://github.com/leanplusplus/lean4">lean4</a> <span>the Lean++ compiler snapshot (uniqueness, secrecy, ownership verifier, <code>Lean.effectThen</code>)</span></li>
-    <li><a href="https://github.com/leanplusplus/lean-unique">lean-unique</a> <span>the design note for unique ownership</span></li>
+    <li><a href="https://github.com/leanplusplus/lean4">lean4</a> <span>the Lean++ compiler (<code>@*</code>, <code>@[secret]</code>, ownership verifier, <code>Lean.effectThen</code>, in-tree <code>lean-bincheck</code>)</span></li>
     <li><a href="https://github.com/leanplusplus/lean-silicon">lean-silicon</a> <span>the native backend</span></li>
-    <li><a href="https://github.com/leanplusplus/lean-bincheck">lean-bincheck</a> <span>the binary checker</span></li>
-    <li><a href="https://github.com/leanplusplus/leancov">leancov</a> <span>source-level branch coverage, Cognitive CRAP, and AST mutation testing</span></li>
-    <li><a href="https://github.com/leanplusplus/clocrap">clocrap</a> <span>multi-language LOC counter and CRAP scorer</span></li>
-    <li><a href="https://github.com/leanplusplus/lean-atlas">lean-atlas</a> <span>proof explorer merged with clocrap and leancov</span></li>
+    <li><a href="https://github.com/leanplusplus/lean-sourcecheck">lean-sourcecheck</a> <span>local source exploration, coverage, and CRAP CLI + LeanNative Mac Catalyst GUI</span></li>
+    <li><a href="https://github.com/leanplusplus/silo-phone">silo-phone</a> <span>phone hypervisor in Lean</span></li>
+    <li><a href="https://github.com/leanplusplus/uniml">uniml</a> <span>Intel TDX unikernel driving a language model in Lean</span></li>
     <li><a href="https://github.com/LeanNative/leannative">LeanNative</a> <span>the app framework</span></li>
     <li><a href="https://apnewman.com">apnewman.com</a> <span>everything built with it</span></li>
   </ul>
